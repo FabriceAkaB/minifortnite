@@ -35,6 +35,9 @@ export class World {
   private readonly impacts: Impact[]
   private readonly raycastTargets: THREE.Object3D[]
   private readonly hotbar: HTMLElement
+  private readonly healthBar: HTMLElement
+  private readonly healthFill: HTMLElement | null
+  private readonly healthText: HTMLElement | null
   private readonly slashEffect: HTMLElement | null
   private readonly enemies: Enemy[]
   private readonly waveButton: THREE.Mesh
@@ -53,12 +56,16 @@ export class World {
     camera: THREE.PerspectiveCamera,
     input: Input,
     hotbar: HTMLElement,
+    healthBar: HTMLElement,
     slashEffect: HTMLElement | null,
   ) {
     this.scene = scene
     this.camera = camera
     this.input = input
     this.hotbar = hotbar
+    this.healthBar = healthBar
+    this.healthFill = this.healthBar.querySelector('.health-bar-fill') as HTMLElement | null
+    this.healthText = this.healthBar.querySelector('.health-bar-text') as HTMLElement | null
     this.slashEffect = slashEffect
 
     this.scene.background = new THREE.Color(0x78c3ff)
@@ -105,6 +112,7 @@ export class World {
     this.ammoSpawner = new AmmoSpawner(this.scene, this.ammoPickups)
     this.updateHud()
     this.renderHotbar()
+    this.updateHealthBar()
   }
 
   update(dt: number) {
@@ -137,6 +145,7 @@ export class World {
     this.pickupPrompt = promptMessage
     this.updateHud()
     this.renderHotbar()
+    this.updateHealthBar()
     this.wasInteractPressed = interactPressed
   }
 
@@ -638,6 +647,7 @@ export class World {
     } else {
       this.playerHitTimer = 1.2
     }
+    this.updateHealthBar()
   }
 
   private playSlashEffect(duration: number) {
@@ -653,6 +663,27 @@ export class World {
       this.slashEffect?.classList.remove('active')
       this.slashEffectTimer = null
     }, duration * 1000)
+  }
+
+  private updateHealthBar() {
+    if (!this.healthFill || !this.healthText) {
+      return
+    }
+
+    const health = this.player.getHealth()
+    const max = this.player.getMaxHealth()
+    const percent = max > 0 ? THREE.MathUtils.clamp((health / max) * 100, 0, 100) : 0
+
+    this.healthFill.style.width = `${percent}%`
+    this.healthText.textContent = `Vie ${Math.ceil(health)} / ${max}`
+
+    if (percent <= 25) {
+      this.healthFill.style.filter = 'drop-shadow(0 0 6px rgba(220, 38, 38, 0.9))'
+    } else if (percent <= 55) {
+      this.healthFill.style.filter = 'drop-shadow(0 0 4px rgba(249, 115, 22, 0.6))'
+    } else {
+      this.healthFill.style.filter = 'drop-shadow(0 0 3px rgba(248, 250, 252, 0.25))'
+    }
   }
 
   private removeRaycastTarget(object: THREE.Object3D) {

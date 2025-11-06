@@ -89,6 +89,51 @@ body {
   opacity: 0.95;
 }
 
+#health-bar {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.5rem;
+  width: 14rem;
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#hud.playing #health-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#health-bar .health-bar-track {
+  width: 100%;
+  height: 0.8rem;
+  border-radius: 0.8rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+#health-bar .health-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f97316 0%, #ef4444 40%, #dc2626 100%);
+  transition: width 0.12s ease;
+}
+
+#health-bar .health-bar-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: #fee2e2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
 #hotbar {
   position: absolute;
   right: 1.5rem;

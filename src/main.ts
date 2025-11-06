@@ -40,6 +40,14 @@ function getHotbar() {
   throw new Error('Hotbar element with id "hotbar" is required')
 }
 
+function getHealthBar() {
+  const element = document.getElementById('health-bar')
+  if (element instanceof HTMLElement) {
+    return element
+  }
+  throw new Error('Health bar element with id "health-bar" is required')
+}
+
 function getSlashEffect() {
   const element = document.getElementById('slash-effect')
   if (element instanceof HTMLElement) {
@@ -53,8 +61,9 @@ const hud = getHud()
 const playButton = getPlayButton()
 const status = getStatus()
 const hotbar = getHotbar()
+const healthBar = getHealthBar()
 const slashEffect = getSlashEffect()
-const app = new App(canvas, hud, status, hotbar, slashEffect)
+const app = new App(canvas, hud, status, hotbar, healthBar, slashEffect)
 
 playButton.addEventListener('click', () => {
   app.requestPointerLock()

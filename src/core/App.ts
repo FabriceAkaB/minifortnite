@@ -9,6 +9,7 @@ export class App {
   private readonly hud: HTMLElement
   private readonly status: HTMLElement
   private readonly hotbar: HTMLElement
+  private readonly healthBar: HTMLElement
   private readonly slashEffect: HTMLElement | null
   private readonly renderer: THREE.WebGLRenderer
   private readonly camera: THREE.PerspectiveCamera
@@ -28,12 +29,14 @@ export class App {
     hud: HTMLElement,
     status: HTMLElement,
     hotbar: HTMLElement,
+    healthBar: HTMLElement,
     slashEffect: HTMLElement | null,
   ) {
     this.canvas = canvas
     this.hud = hud
     this.status = status
     this.hotbar = hotbar
+    this.healthBar = healthBar
     this.slashEffect = slashEffect
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
@@ -49,7 +52,7 @@ export class App {
 
     this.time = new Time()
     this.input = new Input(canvas)
-    this.world = new World(this.scene, this.camera, this.input, this.hotbar, this.slashEffect)
+    this.world = new World(this.scene, this.camera, this.input, this.hotbar, this.healthBar, this.slashEffect)
 
     const tick = () => {
       const dt = this.time.tick()
