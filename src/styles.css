@@ -1,0 +1,180 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d12;
+  color: #f8fafc;
+}
+
+#app {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  outline: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  font-family: system-ui, sans-serif;
+}
+
+#hud.playing {
+  pointer-events: none;
+}
+
+#play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.85);
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#play:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+#hud.playing #play {
+  opacity: 0;
+  transform: translate(-50%, -40%);
+  pointer-events: none;
+}
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: inherit;
+  font-size: 1.75rem;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+#hud.playing #crosshair {
+  opacity: 0.7;
+}
+
+#status {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  white-space: pre-line;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 22rem;
+  opacity: 0.85;
+  transition: opacity 0.18s ease;
+}
+
+#hud.playing #status {
+  opacity: 0.95;
+}
+
+#hotbar {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#hud.playing #hotbar {
+  opacity: 0.95;
+  transform: translateY(0);
+}
+
+#hotbar .hotbar-slot {
+  min-width: 4.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+#hotbar .hotbar-slot.active {
+  background: rgba(59, 130, 246, 0.55);
+  border-color: rgba(96, 165, 250, 0.9);
+  transform: translateY(-4px);
+}
+
+#hotbar .hotbar-slot .slot-index {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+#hotbar .hotbar-slot .slot-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#hotbar .hotbar-slot .slot-ammo {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+#slash-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.15);
+  background: conic-gradient(
+    from 240deg,
+    rgba(59, 130, 246, 0.0) 0deg,
+    rgba(59, 130, 246, 0.25) 20deg,
+    rgba(14, 165, 233, 0.35) 60deg,
+    rgba(236, 72, 153, 0.25) 90deg,
+    rgba(236, 72, 153, 0.0) 130deg
+  );
+  filter: blur(10px);
+  transition: opacity 0.12s ease, transform 0.2s ease;
+  mix-blend-mode: screen;
+}
+
+#slash-effect.active {
+  opacity: 0.75;
+  transform: scale(1);
+  animation: slashFade 0.32s ease-out forwards;
+}
+
+@keyframes slashFade {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
